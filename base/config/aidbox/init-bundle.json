@@ -1,0 +1,21 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "AccessPolicy",
+        "id": "disable-auth",
+        "engine": "matcho",
+        "matcho": {
+          "user": "nil?"
+        },
+        "description": "allow unauthenticated FHIR access"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "/AccessPolicy/disable-auth"
+      }
+    }
+  ]
+}
