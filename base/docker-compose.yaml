@@ -1,6 +1,6 @@
 services:
   aidbox:
-    image: healthsamurai/aidboxone:${AIDBOX_IMAGE_TAG:-2510}
+    image: healthsamurai/aidboxone:${AIDBOX_IMAGE_TAG:-2604}
     environment:
       # https://www.health-samurai.io/docs/aidbox/reference/all-settings
       # deploy-specific details
