@@ -16,6 +16,64 @@
         "method": "PUT",
         "url": "/AccessPolicy/disable-auth"
       }
+    },
+    {
+      "resource": {
+        "resourceType": "AidboxSubscriptionTopic",
+        "id": "safr-measurereport-bundle",
+        "url": "http://cirg.uw.edu/fhir/SubscriptionTopic/safr-measurereport-bundle",
+        "status": "active",
+        "trigger": [
+          {
+            "resource": "Bundle",
+            "supportedInteraction": ["create"],
+            "description": "New US SAFR Measure Report Bundle created",
+            "fhirPathCriteria": "type = 'collection' and meta.profile.where($this.startsWith('http://hl7.org/fhir/us/safr/StructureDefinition/us-safr-measurereport-bundle')).exists()"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AidboxSubscriptionTopic/safr-measurereport-bundle"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "AidboxTopicDestination",
+        "id": "safr-measurereport-bundle-destination",
+        "meta": {
+          "profile": [
+            "http://health-samurai.io/fhir/core/StructureDefinition/aidboxtopicdestination-fhirNativeTopicBasedSubscriptionProfile"
+          ]
+        },
+        "kind": "fhir-native-topic-based-subscription",
+        "topic": "http://cirg.uw.edu/fhir/SubscriptionTopic/safr-measurereport-bundle",
+        "status": "active",
+        "content": "full-resource",
+        "parameter": [
+          {
+            "name": "subscription-specification-version",
+            "valueString": "R5"
+          },
+          {
+            "name": "fhir-topic",
+            "valueCanonical": "http://hl7.org/fhir/us/safr/SubscriptionTopic/us-safr-measurereport-bundle-created"
+          },
+          {
+            "name": "keep-events-for-period",
+            "valueUnsignedInt": 86400
+          },
+          {
+            "name": "number-of-deliverer",
+            "valueUnsignedInt": 4
+          }
+        ]
+      },
+      "request": {
+        "method": "POST",
+        "url": "AidboxTopicDestination",
+        "ifNoneExist": "_id=safr-measurereport-bundle-destination"
+      }
     }
   ]
 }
